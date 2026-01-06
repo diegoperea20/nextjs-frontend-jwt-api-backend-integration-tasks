@@ -15,37 +15,38 @@ export default function GoogleCallback() {
   useEffect(() => {
     const processCallback = async () => {
       try {
-        // Verificar si hay un código en la URL (sistema seguro)
+        // Check if there's a code in the URL (secure system)
         const code = searchParams.get("code");
 
         if (code) {
-          // Intercambiar el código por el token JWT de forma segura
+          // Exchange the code for a JWT token securely
           await exchangeGoogleCode(code);
           await refreshUser();
           router.push("/dashboard");
         } else {
-          // Verificar si hay un error
+          // Check for errors
           const errorParam = searchParams.get("error");
           if (errorParam) {
-            let errorMessage = "Error al autenticarse con Google";
-            
+            let errorMessage = "Error authenticating with Google";
+
             if (errorParam === "no_email") {
-              errorMessage = "No se pudo obtener el email de Google. Por favor, asegúrate de otorgar los permisos necesarios.";
+              errorMessage =
+                "Could not get email from Google. Please make sure to grant the necessary permissions.";
             } else if (errorParam === "auth_failed") {
-              errorMessage = "Error en la autenticación. Por favor, inténtalo de nuevo.";
+              errorMessage = "Authentication failed. Please try again.";
             }
-            
+
             setError(errorMessage);
           } else {
-            setError("No se recibió código de autenticación");
+            setError("No authentication code received");
           }
         }
       } catch (err) {
-        console.error("Error en callback de Google:", err);
+        console.error("Error in Google callback:", err);
         setError(
           err instanceof Error
             ? err.message
-            : "Error al procesar la autenticación de Google"
+            : "Error processing Google authentication"
         );
       } finally {
         setLoading(false);
@@ -75,14 +76,14 @@ export default function GoogleCallback() {
             </svg>
           </div>
           <h2 className="text-xl font-semibold text-black dark:text-white mb-2">
-            Error de Autenticación
+            Authentication Error
           </h2>
           <p className="text-red-600 dark:text-red-400 mb-6">{error}</p>
           <button
             onClick={() => router.push("/")}
             className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors"
           >
-            Volver al inicio
+            Back to Home
           </button>
         </div>
       </div>
@@ -97,7 +98,7 @@ export default function GoogleCallback() {
             <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600"></div>
           </div>
           <p className="text-lg text-gray-600 dark:text-gray-400">
-            Procesando autenticación de Google...
+            Processing Google authentication...
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-500 mt-2">
             Por favor espera, esto puede tomar unos segundos

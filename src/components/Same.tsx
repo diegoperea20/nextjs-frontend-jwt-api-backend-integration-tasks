@@ -51,7 +51,7 @@ export default function SameComponent() {
         setCountData([]);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al obtener datos");
+      setError(err instanceof Error ? err.message : "Error fetching data");
       setView("none");
     } finally {
       setLoading(false);
@@ -80,7 +80,7 @@ export default function SameComponent() {
         setEmailData([]);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al obtener datos");
+      setError(err instanceof Error ? err.message : "Error fetching data");
       setView("none");
     } finally {
       setLoading(false);
@@ -124,7 +124,7 @@ export default function SameComponent() {
               className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-md transition-colors disabled:opacity-50 font-semibold"
             >
               {loading && view === "count"
-                ? "Cargando..."
+                ? "Loading..."
                 : "Count People Same title"}
             </button>
             <button
@@ -133,7 +133,7 @@ export default function SameComponent() {
               className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-md transition-colors disabled:opacity-50 font-semibold"
             >
               {loading && view === "emails"
-                ? "Cargando..."
+                ? "Loading..."
                 : "People same title"}
             </button>
           </div>
@@ -146,14 +146,14 @@ export default function SameComponent() {
 
           {view === "count" && countData.length > 0 && (
             <div className="overflow-x-auto">
-              <h2 className="text-xl font-semibold text-black dark:text-white mb-4">
-                Count People Same title
-              </h2>
+              <h3 className="text-xl font-semibold mb-4">
+                Shared Title Counts
+              </h3>
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-gray-50 dark:bg-zinc-800">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                      Number of titles
+                      View Title Counts
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
                       Title
@@ -178,9 +178,7 @@ export default function SameComponent() {
 
           {view === "emails" && emailData.length > 0 && (
             <div className="overflow-x-auto">
-              <h2 className="text-xl font-semibold text-black dark:text-white mb-4">
-                People  same title
-              </h2>
+              <h3 className="text-xl font-semibold mb-4">People same title</h3>
               <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead className="bg-gray-50 dark:bg-zinc-800">
                   <tr>
@@ -192,6 +190,8 @@ export default function SameComponent() {
                     </th>
                   </tr>
                 </thead>
+              </table>
+              <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <tbody className="bg-white dark:bg-zinc-900 divide-y divide-gray-200 dark:divide-gray-700">
                   {emailData.map((item, index) => (
                     <tr key={index}>
@@ -216,4 +216,3 @@ export default function SameComponent() {
     </div>
   );
 }
-

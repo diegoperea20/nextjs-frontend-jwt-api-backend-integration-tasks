@@ -1,9 +1,9 @@
 /**
- * Servicio de API para comunicarse con el backend Flask
+ * API service to communicate with the Flask backend
  */
 
-// La URL de la API ahora es relativa gracias a Next.js Rewrites.
-// Esto permite que el BACKEND_URL real permanezca privado en el servidor.
+// The API URL is now relative thanks to Next.js Rewrites.
+// This keeps the actual BACKEND_URL private on the server.
 const API_URL = "";
 
 // Cookie configuration for secure JWT storage
@@ -67,7 +67,7 @@ export const setToken = async (token: string): Promise<void> => {
 };
 
 /**
- * Obtiene el token JWT desde cookies (server-side)
+ * Gets the JWT token from cookies (server-side)
  */
 export const getToken = async (): Promise<string | null> => {
   try {
@@ -87,7 +87,7 @@ export const getToken = async (): Promise<string | null> => {
 };
 
 /**
- * Elimina el token JWT de las cookies (server-side)
+ * Removes the JWT token from cookies (server-side)
  */
 export const removeToken = async (): Promise<void> => {
   try {
@@ -103,7 +103,7 @@ export const removeToken = async (): Promise<void> => {
 };
 
 /**
- * Obtiene los headers con el token de autorización
+ * Gets headers with the authorization token
  */
 const getAuthHeaders = async (): Promise<HeadersInit> => {
   const token = await getToken();
@@ -119,7 +119,7 @@ const getAuthHeaders = async (): Promise<HeadersInit> => {
 };
 
 /**
- * Registra un nuevo usuario
+ * Registers a new user
  */
 export const register = async (
   username: string,
@@ -135,7 +135,7 @@ export const register = async (
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al registrar usuario");
+    throw new Error(error.error || "Error registering user");
   }
 
   const data = await response.json();
@@ -144,7 +144,7 @@ export const register = async (
 };
 
 /**
- * Inicia sesión con username y password
+ * Logs in with username and password
  */
 export const login = async (
   username: string,
@@ -160,7 +160,7 @@ export const login = async (
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al iniciar sesión");
+    throw new Error(error.error || "Error logging in");
   }
 
   const data = await response.json();
@@ -169,14 +169,14 @@ export const login = async (
 };
 
 /**
- * Inicia sesión con Google OAuth
+ * Logs in with Google OAuth
  */
 export const loginWithGoogle = (): void => {
   window.location.href = `${API_URL}/api/login/google`;
 };
 
 /**
- * Intercambia un código temporal por un token JWT (para Google OAuth)
+ * Exchanges a temporary code for a JWT token (for Google OAuth)
  */
 export const exchangeGoogleCode = async (
   code: string
@@ -191,9 +191,7 @@ export const exchangeGoogleCode = async (
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(
-      error.error || "Error al intercambiar código de autenticación"
-    );
+    throw new Error(error.error || "Error exchanging authentication code");
   }
 
   const data = await response.json();
@@ -202,7 +200,7 @@ export const exchangeGoogleCode = async (
 };
 
 /**
- * Obtiene el perfil del usuario autenticado
+ * Gets the authenticated user's profile
  */
 export const getProfile = async (): Promise<ProtectedResponse> => {
   const response = await fetch(`${API_URL}/api/user/profile`, {
@@ -212,14 +210,14 @@ export const getProfile = async (): Promise<ProtectedResponse> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al obtener perfil");
+    throw new Error(error.error || "Error getting profile");
   }
 
   return await response.json();
 };
 
 /**
- * Accede a una ruta protegida
+ * Accesses a protected route
  */
 export const getProtectedData = async (): Promise<ProtectedResponse> => {
   const response = await fetch(`${API_URL}/api/protected`, {
@@ -229,14 +227,14 @@ export const getProtectedData = async (): Promise<ProtectedResponse> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al acceder a la ruta protegida");
+    throw new Error(error.error || "Error accessing protected route");
   }
 
   return await response.json();
 };
 
 /**
- * Cierra sesión
+ * Logs out
  */
 export const logout = async (): Promise<void> => {
   await removeToken();
@@ -244,7 +242,7 @@ export const logout = async (): Promise<void> => {
 };
 
 /**
- * Crea una nueva tarea
+ * Creates a new task
  */
 export const createTask = async (
   task: Omit<Task, "id" | "created_at">
@@ -257,14 +255,14 @@ export const createTask = async (
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al crear tarea");
+    throw new Error(error.error || "Error creating task");
   }
 
   return await response.json();
 };
 
 /**
- * Obtiene todas las tareas
+ * Gets all tasks
  */
 export const getAllTasks = async (): Promise<Task[]> => {
   const response = await fetch(`${API_URL}/api/tasks`, {
@@ -274,14 +272,14 @@ export const getAllTasks = async (): Promise<Task[]> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al obtener tareas");
+    throw new Error(error.error || "Error getting tasks");
   }
 
   return await response.json();
 };
 
 /**
- * Obtiene todas las tareas de un usuario
+ * Gets all tasks for a user
  */
 export const getTasksByUser = async (user: string): Promise<Task[]> => {
   const response = await fetch(`${API_URL}/api/tasks/user/${user}`, {
@@ -291,14 +289,14 @@ export const getTasksByUser = async (user: string): Promise<Task[]> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al obtener tareas del usuario");
+    throw new Error(error.error || "Error getting tasks for user");
   }
 
   return await response.json();
 };
 
 /**
- * Obtiene una tarea por ID
+ * Gets a task by ID
  */
 export const getTaskById = async (id: number, user: string): Promise<Task> => {
   const response = await fetch(
@@ -311,14 +309,14 @@ export const getTaskById = async (id: number, user: string): Promise<Task> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al obtener tarea");
+    throw new Error(error.error || "Error getting task");
   }
 
   return await response.json();
 };
 
 /**
- * Actualiza una tarea
+ * Updates a task
  */
 export const updateTask = async (
   id: number,
@@ -332,14 +330,14 @@ export const updateTask = async (
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al actualizar tarea");
+    throw new Error(error.error || "Error updating task");
   }
 
   return await response.json();
 };
 
 /**
- * Elimina una tarea
+ * Deletes a task
  */
 export const deleteTask = async (id: number): Promise<Task> => {
   const response = await fetch(`${API_URL}/api/tasks/${id}`, {
@@ -349,14 +347,14 @@ export const deleteTask = async (id: number): Promise<Task> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al eliminar tarea");
+    throw new Error(error.error || "Error deleting task");
   }
 
   return await response.json();
 };
 
 /**
- * Elimina todas las tareas de un usuario
+ * Deletes all tasks for a user
  */
 export const deleteAllTasksByUser = async (user: string): Promise<Task[]> => {
   const response = await fetch(`${API_URL}/api/tasks/user/${user}/deleteall`, {
@@ -366,14 +364,14 @@ export const deleteAllTasksByUser = async (user: string): Promise<Task[]> => {
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al eliminar todas las tareas");
+    throw new Error(error.error || "Error deleting all tasks for user");
   }
 
   return await response.json();
 };
 
 /**
- * Obtiene el conteo de usuarios con los mismos títulos
+ * Gets the count of users with the same titles
  */
 export const getCountSameTitles = async (
   user: string
@@ -385,14 +383,14 @@ export const getCountSameTitles = async (
 
   if (!response.ok) {
     const error = await response.json();
-    throw new Error(error.error || "Error al obtener conteo de títulos");
+    throw new Error(error.error || "Error getting count of same titles");
   }
 
   return await response.json();
 };
 
 /**
- * Obtiene los emails de usuarios con los mismos títulos
+ * Gets emails of users with the same titles
  */
 export const getEmailsSameTitles = async (
   user: string

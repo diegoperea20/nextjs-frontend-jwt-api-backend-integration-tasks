@@ -39,7 +39,7 @@ export default function TasksComponent() {
       const data = await getTasksByUser(user.username);
       setTasks(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al cargar tareas");
+      setError(err instanceof Error ? err.message : "Error loading tasks");
     } finally {
       setLoading(false);
     }
@@ -59,21 +59,21 @@ export default function TasksComponent() {
           title: formData.title,
           description: formData.description,
         });
-        setSuccess("Tarea actualizada exitosamente");
+        setSuccess("Task updated successfully");
       } else {
         await createTask({
           user: user.username,
           title: formData.title,
           description: formData.description,
         });
-        setSuccess("Tarea creada exitosamente");
+        setSuccess("Task created successfully");
       }
       setFormData({ title: "", description: "" });
       setEditingTask(null);
       setShowForm(false);
       fetchTasks();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al guardar tarea");
+      setError(err instanceof Error ? err.message : "Error saving task");
     }
   };
 
@@ -87,17 +87,17 @@ export default function TasksComponent() {
   };
 
   const handleDelete = async (id: number) => {
-    if (!confirm("¿Estás seguro de que quieres eliminar esta tarea?")) {
+    if (!confirm("Are you sure you want to delete this task?")) {
       return;
     }
 
     setError("");
     try {
       await deleteTask(id);
-      setSuccess("Tarea eliminada exitosamente");
+      setSuccess("Task deleted successfully");
       fetchTasks();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error al eliminar tarea");
+      setError(err instanceof Error ? err.message : "Error deleting task");
     }
   };
 
@@ -113,7 +113,7 @@ export default function TasksComponent() {
         <div className="bg-white dark:bg-zinc-900 rounded-lg shadow-lg p-6 mb-6">
           <div className="flex justify-between items-center mb-6">
             <h1 className="text-3xl font-bold text-black dark:text-white">
-              Tasks
+              My Tasks
             </h1>
             <div className="flex gap-3">
               <button
@@ -152,18 +152,21 @@ export default function TasksComponent() {
               }}
               className="mb-6 px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md transition-colors"
             >
-              + Nueva Tarea
+              + New Task
             </button>
           )}
 
           {showForm && (
-            <form onSubmit={handleSubmit} className="mb-6 p-4 bg-gray-50 dark:bg-zinc-800 rounded-md">
+            <form
+              onSubmit={handleSubmit}
+              className="mb-6 p-4 bg-gray-50 dark:bg-zinc-800 rounded-md"
+            >
               <h2 className="text-xl font-semibold text-black dark:text-white mb-4">
-                {editingTask ? "Editar Tarea" : "Nueva Tarea"}
+                {editingTask ? "Update Task" : "Add New Task"}
               </h2>
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Título *
+                  Title *
                 </label>
                 <input
                   type="text"
@@ -177,7 +180,7 @@ export default function TasksComponent() {
               </div>
               <div className="mb-4">
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-                  Descripción
+                  Description (optional)
                 </label>
                 <textarea
                   value={formData.description}
@@ -193,14 +196,14 @@ export default function TasksComponent() {
                   type="submit"
                   className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors"
                 >
-                  {editingTask ? "Actualizar" : "Crear"}
+                  {editingTask ? "Update" : "Create"}
                 </button>
                 <button
                   type="button"
                   onClick={handleCancel}
                   className="px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white rounded-md transition-colors"
                 >
-                  Cancelar
+                  Cancel
                 </button>
               </div>
             </form>
@@ -208,12 +211,14 @@ export default function TasksComponent() {
 
           {loading ? (
             <div className="text-center py-8">
-              <p className="text-gray-600 dark:text-gray-400">Cargando tareas...</p>
+              <p className="text-gray-600 dark:text-gray-400">
+                Loading tasks...
+              </p>
             </div>
           ) : tasks.length === 0 ? (
             <div className="text-center py-8">
               <p className="text-gray-600 dark:text-gray-400">
-                No hay tareas. Crea una nueva tarea para comenzar.
+                No tasks found. Create a new task to get started.
               </p>
             </div>
           ) : (
@@ -222,13 +227,13 @@ export default function TasksComponent() {
                 <thead className="bg-gray-50 dark:bg-zinc-800">
                   <tr>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                      Título
+                      Title
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                      Descripción
+                      Description
                     </th>
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">
-                      Acciones
+                      Actions
                     </th>
                   </tr>
                 </thead>
@@ -246,13 +251,13 @@ export default function TasksComponent() {
                           onClick={() => handleEdit(task)}
                           className="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300 mr-4"
                         >
-                          Editar
+                          Edit
                         </button>
                         <button
                           onClick={() => handleDelete(task.id!)}
                           className="text-red-600 hover:text-red-900 dark:text-red-400 dark:hover:text-red-300"
                         >
-                          Eliminar
+                          Delete
                         </button>
                       </td>
                     </tr>
@@ -266,4 +271,3 @@ export default function TasksComponent() {
     </div>
   );
 }
-

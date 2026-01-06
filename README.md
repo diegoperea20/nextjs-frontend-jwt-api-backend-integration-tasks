@@ -1,6 +1,6 @@
-# Frontend Next.js - Integración con Backend JWT API tasks
+# Next.js Frontend - Integration with Backend JWT API
 
-Este es el frontend Next.js que se integra con la API REST de Backend que utiliza autenticación JWT y OAuth de Google ,donde se crean tareas y se pueden ver las tareas de un usuario.
+This is a Next.js frontend that integrates with a Backend REST API using JWT authentication and Google OAuth, for a task creation application.
 
 <p align="center">
   <img src="README-images/sigin.png" alt="Step1">
@@ -13,7 +13,6 @@ Este es el frontend Next.js que se integra con la API REST de Backend que utiliz
 <p align="center">
   <img src="README-images/user1home.png" alt="Step3">
 </p>
-
 
 <p align="center">
   <img src="README-images/tasks.png" alt="Step4">
@@ -38,112 +37,107 @@ Este es el frontend Next.js que se integra con la API REST de Backend que utiliz
   <img src="README-images/peopleSameTitle.png" alt="Step9">
 </p>
 
+## 📋 Prerequisites
 
+- Node.js 18 or higher
+- npm or yarn
+- Flask backend running at `http://localhost:5000`
 
-## 📋 Requisitos Previos
+## 🚀 Installation
 
-- Node.js 18 o superior
-- npm o yarn
-- Backend Flask ejecutándose en `http://localhost:5000`
-
-## 🚀 Instalación
-
-1. **Navegar al directorio del proyecto**
+1. **Navigate to the project directory**
 
 ```bash
 cd nextfrontend
 ```
 
-2. **Instalar dependencias**
+2. **Install dependencies**
 
 ```bash
 npm install
 ```
 
-3. **Configurar variables de entorno**
+3. **Configure environment variables**
 
-Crea un archivo `.env.local` en la raíz del proyecto:
+Create a `.env.local` file in the project root:
 
 ```env
 BACKEND_URL=http://localhost:5000
 ```
 
-## 🏃 Ejecutar la aplicación
+## 🏃 Run the Application
 
 ```bash
 npm run dev
 ```
 
-La aplicación estará disponible en `http://localhost:3000`
+The application will be available at `http://localhost:3000`
 
-## 🔑 Funcionalidades
+## 🔑 Features
 
-### Autenticación JWT
+### JWT Authentication
 
-- **Registro**: Crea una nueva cuenta con username y password
-- **Login**: Inicia sesión con credenciales existentes
-- **Token Management**: El token JWT se almacena automáticamente en cookies seguras
-- **Rutas Protegidas**: El dashboard solo es accesible para usuarios autenticados
+- **Registration**: Create a new account with username and password
+- **Login**: Sign in with existing credentials
+- **Token Management**: JWT token is automatically stored in secure cookies
+- **Protected Routes**: Dashboard is only accessible to authenticated users
 
-### Autenticación Google OAuth
+### Google OAuth Authentication
 
-- **Login con Google**: Botón para iniciar sesión con Google
-- **Callback Automático**: Maneja automáticamente el callback de Google y guarda el token
-- **Redirección**: Redirige automáticamente al dashboard después de autenticarse
+- **Google Login**: Button to sign in with Google
+- **Automatic Callback**: Automatically handles Google OAuth callback and saves the token
+- **Redirection**: Automatically redirects to dashboard after authentication
 
-### Rutas
+### Routes
 
-- `/` - Página de login/registro
-- `/dashboard` - Dashboard protegido (requiere autenticación)
-- `/auth/google/callback` - Callback de Google OAuth
+- `/` - Login/Registration page
+- `/dashboard` - Protected dashboard (requires authentication)
+- `/auth/google/callback` - Google OAuth callback
 
-## 🛠️ Uso de la API
+## 🛠️ API Usage
 
-El servicio de API (`src/lib/api.ts`) proporciona las siguientes funciones:
+The API service (`src/lib/api.ts`) provides the following functions:
 
 ```typescript
-// Registro
+// Register
 await register(username, password);
 
 // Login
 await login(username, password);
 
-// Login con Google (redirige a Google)
+// Login with Google (redirects to Google)
 loginWithGoogle();
 
-// Obtener perfil del usuario
+// Get user profile
 await getProfile();
 
-// Acceder a ruta protegida
+// Access protected route
 await getProtectedData();
 
-// Cerrar sesión
+// Logout
 logout();
 ```
 
-## 🔒 Manejo de Autenticación
+## 🔒 Authentication Management
 
-El token JWT se almacena en cookies seguras (httpOnly) y se incluye automáticamente en todas las peticiones a rutas protegidas mediante el header `Authorization: Bearer <token>`. Las cookies son gestionadas server-side para mayor seguridad.
+The JWT token is stored in secure httpOnly cookies and is automatically included in all requests to protected routes via the `Authorization: Bearer <token>` header. Cookies are managed server-side for enhanced security.
 
-El `AuthContext` proporciona:
+The `AuthContext` provides:
 
-- `user`: Datos del usuario actual
-- `loading`: Estado de carga
-- `isAuthenticated`: Boolean que indica si el usuario está autenticado
-- `refreshUser`: Función para actualizar los datos del usuario
+- `user`: Current user data
+- `loading`: Loading state
+- `isAuthenticated`: Boolean indicating if the user is authenticated
+- `refreshUser`: Function to refresh user data
 
-## 🎨 Estilos
+## 🎨 Styles
 
-La aplicación utiliza Tailwind CSS con soporte para modo oscuro. Los estilos están configurados en `src/app/globals.css`.
+The application uses Tailwind CSS with dark mode support. Styles are configured in `src/app/globals.css`.
 
+## 📝 Notes
 
-
-## 📝 Notas
-
-- El token JWT se almacena en cookies seguras (httpOnly), lo que previene acceso desde JavaScript y ataques XSS. Las cookies persisten entre recargas de página y son gestionadas server-side.
-- Las rutas protegidas redirigen automáticamente al login si el usuario no está autenticado
-- El callback de Google maneja automáticamente el token y redirige al dashboard
-
+- The JWT token is stored in secure httpOnly cookies, which prevents access from JavaScript and XSS attacks. Cookies persist between page reloads and are managed server-side.
+- Protected routes automatically redirect to login if the user is not authenticated
+- The Google callback automatically handles the token and redirects to the dashboard
 
 ### 📄 License
 
@@ -151,7 +145,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-## 👨‍💻 Author / Autor
+## 👨‍💻 Author
 
 **Diego Ivan Perea Montealegre**
 

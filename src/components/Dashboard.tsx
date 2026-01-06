@@ -19,7 +19,7 @@ export default function Dashboard() {
       const data = await getProtectedData();
       setProtectedData(data);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Error desconocido");
+      setError(err instanceof Error ? err.message : "Unknown error");
     } finally {
       setLoading(false);
     }
@@ -45,14 +45,14 @@ export default function Dashboard() {
               onClick={handleLogout}
               className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors"
             >
-              Cerrar Sesión
+              Sign Out
             </button>
           </div>
 
           {user && (
             <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900 rounded-md">
               <h2 className="text-xl font-semibold text-black dark:text-white mb-2">
-                Información del Usuario
+                User Information
               </h2>
               <p className="text-gray-700 dark:text-gray-300">
                 <strong>ID:</strong> {user.id}
@@ -81,7 +81,7 @@ export default function Dashboard() {
               disabled={loading}
               className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors disabled:opacity-50 mb-4"
             >
-              {loading ? "Cargando..." : "Obtener Datos Protegidos"}
+              {loading ? "Loading..." : "Get Protected Data"}
             </button>
 
             {error && (
@@ -104,14 +104,14 @@ export default function Dashboard() {
 
           <div className="p-4 bg-yellow-50 dark:bg-yellow-900 rounded-md">
             <h3 className="text-lg font-semibold text-black dark:text-white mb-2">
-              Estado de Autenticación
+              Authentication Status
             </h3>
             <p className="text-gray-700 dark:text-gray-300">
-              ✅ Autenticado con JWT
+              ✅ Authenticated with JWT
             </p>
             <p className="text-gray-700 dark:text-gray-300 text-sm mt-2">
-              El token JWT está almacenado en cookies seguras y se envía
-              automáticamente en cada petición a rutas protegidas.
+              The JWT token is stored in secure cookies and is automatically
+              sent with each request to protected routes.
             </p>
           </div>
         </div>
