@@ -1,5 +1,7 @@
 # Frontend Next.js - Integración con Backend JWT API tasks
 
+[English version](https://github.com/diegoperea20/nextjs-frontend-jwt-api-backend-integration-tasks/tree/taskenglish)
+
 Este es el frontend Next.js que se integra con la API REST de Backend que utiliza autenticación JWT y OAuth de Google ,donde se crean tareas y se pueden ver las tareas de un usuario.
 
 <p align="center">
